@@ -1,0 +1,15 @@
+# 日更目录默认全部排除 —— 历史 34 个目录 / 377MB 图片绝不误推
+# 同步脚本用 git add -f 精确添加「当天及之后」的目录；已追踪文件不受本规则影响
+20*/
+
+# 中间产物 / 日志 / 核验脚本：永不进仓库（脚本只 add article.md / review.md / 5 张图）
+**/publish.js
+**/publish-run.log
+**/verify-*.js
+**/verify-*.log
+**/gen_verify.py
+**/_reject-*.png
+
+# 系统杂项
+Thumbs.db
+.DS_Store
