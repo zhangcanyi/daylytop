@@ -57,3 +57,14 @@
 ## 五、任务边界
 
 本任务为两段式执行的**任务 A**：生成 → 配图 → 自审 → push GitHub → 报告。未发布、未生成 publish.js、未打开浏览器、未做发布后核验、不报告文章 ID；以上全部留给 09:00 任务 B。
+
+## 六、发布与核验（任务 B · 09:00 回填）
+
+- **pull 状态**：`PULL_OK 2026-12-12`——从 GitHub `daylytop@main` 拉到最新版覆盖本地（标题《腊月二十八，婆家那桌9口人，娘家那桌只剩我妈1个》，正文 1238 汉字，图片 5/5），来源显示「GitHub 仓库最新版已覆盖本地」。发布以仓库版为准。
+- **幂等判定**：管理页无当日文章 → `PROCEED_PUBLISH`（非重复触发）。
+- **发布状态**：**已发布 + 首发**（管理页卡片：`12-12 09:13 已发布 首发`）。
+- **文章 ID（pgc_id）**：`7718219028745044480`
+- **发布闸**：`paste event: dispatched` / `text done len=1585` / `content check missing=0` / `img ok ×5` / `uniq images: 5` / `marker sweep: none` / `ai decl: 引用AI` / `shoufa: CHECKED` / URL 跳 `graphic/articles`——全部通过，无 ABORT / PASTE FAIL。
+- **线上终检**：编辑态 `from=edit` 读回 `VERDICT: PASS`——23 段全在（missing none）、4 小节齐全、uniq 图片 5（编辑器 10 个 img 属渲染翻倍）、标题匹配、开头钩子与结尾站队题＋关注钩子齐全、marker/bracket/residue 均无、无自审备忘残留。
+- **登录态**：有效，无需扫码。
+- **待办提醒**：草稿箱会留一份草稿，灿可择期手动清理。
