@@ -59,4 +59,13 @@
 
 本任务为两段式执行的**任务 A**：生成 → 配图 → 自审 → push GitHub → 报告。未发布、未生成 publish.js、未打开浏览器、未做发布后核验、不报告文章 ID；以上全部留给 09:00 任务 B。
 
-## 六、发布与核验（任务 B · 09:00 回填，本任务不填）
+## 六、发布与核验（任务 B · 09:00 回填）
+
+- **pull 状态**：`PULL_OK 2026-12-13`——从 GitHub `daylytop@main` 拉到最新版覆盖本地（标题《家里有刚退休的，书法班680别急着交，先看传达室1200》，正文 1239 汉字，图片 5/5），来源显示「GitHub 仓库最新版已覆盖本地」。发布以仓库版为准。（pull 前因 12-12 review.md 回填未提交挡住覆盖，先 `git add -f` 提交 + `git rebase origin/main` 保持线性后重新 pull 成功，本地改动未丢失。）
+- **幂等判定**：管理页最新文章止于 12-12、无 12-13 → `PROCEED_PUBLISH`（非重复触发）。
+- **发布状态**：**已发布 + 首发**（管理页卡片：`12-13 09:15 已发布 首发`）。
+- **文章 ID（pgc_id）**：`7718590613771371017`
+- **发布闸**：`paste event: dispatched` / `text done len=1609` / `content check missing=0` / `img ok ×5` / `uniq images: 5` / `residue scrubbed: 0` / `marker sweep: none` / `ai decl: checked 引用AI` / `shoufa: CHECKED` / URL 跳 `graphic/articles`——全部通过，无 ABORT / PASTE FAIL。
+- **线上终检**：编辑态 `from=edit` 读回 `VERDICT: PASS`——20 段全在（missing none）、4 小节齐全、uniq 图片 5（编辑器 10 个 img 属渲染翻倍）、标题匹配 YES、开头钩子（腊月十四六点半宁德蕉城…680 书法班收据）与结尾站队题＋关注钩子齐全、marker/bracket/residue 均无、无自审备忘残留。
+- **登录态**：有效，无需扫码。
+- **待办提醒**：草稿箱会留一份草稿，灿可择期手动清理。
