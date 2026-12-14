@@ -58,3 +58,18 @@
 ## 五、任务边界
 
 本任务为两段式执行的**任务 A**：生成 → 配图 → 自审 → push GitHub → 报告。未发布、未生成 publish.js、未打开浏览器、未做发布后核验、不报告文章 ID；以上全部留给 09:00 任务 B。
+
+## 六、发布与核验（任务 B 回填 · 2026-12-14）
+
+| 项 | 结果 |
+|---|---|
+| pull 状态 | `PULL_OK 2026-12-14`（GitHub daylytop@main 最新版已覆盖本地；标题与正文为仓库版本，任务 A 07:14 产出、灿未改稿） |
+| 幂等检查 | 管理页最新止于 12-13，无当日文章 → `EXIST: NO`，`PROCEED_PUBLISH` |
+| 发布状态 | **已发布 · 首发**（管理页 `12-14 09:22 已发布 首发`） |
+| 文章 ID | `7718963530384310825` |
+| 发布闸 | paste dispatched、text len=1855、content missing=0、img×5、uniq=5、marker sweep none、residue 0、AI声明 引用AI、shoufa CHECKED、URL 跳 graphic/articles —— 全过，无 ABORT |
+| 终检 | `VERDICT: PASS`（编辑态 len=1866、uniq=5、23 段齐全、4 小节 OK、marker/bracket/residue none、标题 YES、开头钩子与结尾站队题＋关注钩子齐全） |
+| 登录态 | 有效，无需扫码 |
+| 遗留 | 草稿箱留草稿待灿手动清理（自动删除不可靠） |
+
+**发布提示**：建议灿自己在评论区抢一条首评，把争议点用一句口语再抛一次（例如"我妈也这样，你们家压岁钱谁管？"），带动跟评。
