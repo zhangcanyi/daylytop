@@ -69,3 +69,16 @@
 - 推送：`cd "E:/Obsidian Vault" && python .workbuddy/sync_toutiao_github.py push 2026-12-18`，须打印 `PUSH_OK`；`FATAL` 时保留当日全部文件并明确报告失败原因，不假装已推送。
 - 仓库 `zhangcanyi/daylytop` 分支 main 里的版本即发布版本；灿可在 07:00~09:00 到 github.com/zhangcanyi/daylytop 改标题/正文/换图，改稿须保持 `- **主推标题：**《…》` 行、`## 正文` 分隔符、纯文本小节标题、5 个图片占位、文末无备忘段。
 - 发布由 09:00 任务 B 执行（先 pull 最新版 → 生成 publish.js → 发布 → 核验）。
+
+## 五、发布与核验（任务 B · 2026-12-18）
+
+| 项 | 结果 |
+|---|---|
+| pull 状态 | `PULL_OK 2026-12-18`，标题《正月亲戚那桌，880的账单转了一圈，7个人都说下回我请》，正文 1256 汉字，图片 5/5，来源「GitHub 仓库最新版已覆盖本地」（灿未改稿） |
+| 幂等判定 | check-exist.js 关键词「账单转了一圈」→ `EXIST: NO`，管理页最新止于 12-17，无当日文章 → PROCEED_PUBLISH |
+| 发布闸 | paste dispatched、text len=1609、content check missing=0、img×5→uniq=5、residue 0、marker none、ai decl 引用AI、shoufa CHECKED、URL 跳 graphic/articles，无 ABORT |
+| 文章 ID | `7720445230532592154` |
+| 管理页状态 | 12-18 09:11 **已发布 + 首发**（卡片级 DOM 抓 ID 一次命中） |
+| 终检 | gen_verify.py（28 段 + 4 小节，KEY 自动提取）→ verify-final.js 读回 `VERDICT: PASS`：len=1641、imgs=10→uniq=5、标题 YES、28 段齐、4 小节 OK、marker/bracket/residue none、memo=false、开头钩子与结尾站队题+关注钩子齐 |
+| 登录态 | 有效，无需扫码。遗留：草稿箱留草稿待灿手动清理 |
+| 自审总分 | 93 / 100 |
