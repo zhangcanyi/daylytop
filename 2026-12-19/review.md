@@ -67,3 +67,19 @@
 - 推送：`cd "E:/Obsidian Vault" && python .workbuddy/sync_toutiao_github.py push 2026-12-19`，须打印 `PUSH_OK`；`FATAL` 时保留当日全部文件并明确报告失败原因，不假装已推送。
 - 仓库 `zhangcanyi/daylytop` 分支 main 里的版本即发布版本；灿可在 07:00~09:00 到 github.com/zhangcanyi/daylytop 改标题/正文/换图，改稿须保持 `- **主推标题：**《…》` 行、`## 正文` 分隔符、纯文本小节标题、5 个图片占位、文末无备忘段。
 - 发布由 09:00 任务 B 执行（先 pull 最新版 → 生成 publish.js → 发布 → 核验）。
+
+## 五、发布与核验（任务 B · 2026-12-19）
+
+| 项 | 结果 |
+|---|---|
+| pull 状态 | `PULL_OK 2026-12-19`（GitHub 仓库最新版已覆盖本地；标题《年后返程的，后备箱塞满砂糖橘，那句"有空常来"别回"好"》，正文 1383 汉字，图片 5/5） |
+| 幂等判定 | `EXIST: NO`（管理页最新止于 12-18、无当日文章），非重复触发，PROCEED_PUBLISH |
+| 发布脚本自查 | `###`=0 / 自审备忘=0 / 图片占位=5 |
+| 发布闸口 | `paste event: dispatched`、`text done, len=1732`、`content check: missing=0`、`uniq images: 5`、`marker sweep: none`、`residue scrubbed: 0`、`ai decl: checked 引用AI`、`shoufa: CHECKED`、URL 跳 `graphic/articles`，无 ABORT |
+| 发布状态 | 已发布 · 首发（管理页 `12-19 09:15 已发布 首发`） |
+| 文章 ID | `7720817263892251155`（19 位 pgc_id，卡片级 DOM 抓取，与 traceid 20261219091553780 区分） |
+| 线上终检 | `VERDICT: PASS`（编辑态读回 len=1729、imgs=10→uniq=5、标题 YES、29 段齐、4 小节 OK、marker/bracket/residue none、memo false、开头钩子与结尾站队题＋关注钩子齐） |
+| 登录态 | 有效，无需扫码 |
+| 遗留 | 草稿箱留草稿待灿手动清理（自动删除不可靠） |
+
+> 互动加分包：建议灿自己在评论区抢一条首评，把争议点用一句口语再抛一次（如「那句『有空常来』，我反正是笑一下不接了，你们家呢」），带动跟评；自动化不代发评论。
