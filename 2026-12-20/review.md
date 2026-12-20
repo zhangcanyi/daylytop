@@ -72,3 +72,17 @@
 - **未做**（属于 09:00 任务 B）：未生成 `publish.js`、未打开浏览器、未发布、未做发布后核验、未报告文章 ID。
 - 待执行：`cd "E:/Obsidian Vault" && python .workbuddy/sync_toutiao_github.py push 2026-12-20`，必须打印 `PUSH_OK` 才算成功。
 - 推送后 09:00 任务 B 会先 `pull` 仓库最新版再发布；灿可在 07:00~09:00 之间到 `github.com/zhangcanyi/daylytop` 改标题／正文／换图，改了就按改后的发。
+
+## 五、发布与核验（任务 B · 2026-12-20 23:27）
+
+| 项 | 结果 |
+|---|---|
+| pull 状态 | `PULL_OK 2026-12-20`，标题《开工第一天，同事说"改天聚"，我投真约，9个人只来了2个》，正文 1238 汉字，图片 5/5，来源「GitHub 仓库最新版已覆盖本地」，灿未改稿 |
+| 幂等判定 | 管理页最新止于 12-19、无当日文章 → `EXIST: NO`，非同日重复触发，正常发布 |
+| 发布闸 | paste event dispatched、text len=1562、content check missing=0、img×5→uniq=5、residue scrubbed=0、marker sweep=none、ai decl 引用AI、shoufa CHECKED、URL 跳 graphic/articles；无 ABORT |
+| 文章 ID | `7721407621249139209`（管理页 12-20 23:27 已发布·首发，卡片级 DOM 抓 ID 一次命中） |
+| 线上终检 | 编辑态直连 `from=edit` 返回空草稿（规则 29/30 已知假阴性）→ 改走公开页核验：正文 len=1596、23 段 KEY 全在、4 小节齐全、标题 YES、无 `【图N】`／无括号残段／无自审备忘残留；开头钩子与结尾站队题＋关注钩子齐；5 张图 5 个不同 src、均 1536×1024 正常渲染（uniq=5）→ VERDICT PASS |
+| 登录态 | 有效，无需扫码 |
+| 自审总分 | 94 / 100 |
+
+> 注：终检首轮公开页 uniq 曾显示 4，系滚动加载时机导致第 5 张源未及渲染；充分滚动后复测 total=5/uniqSrc=5，确认 5 张全部在线。遗留：草稿箱留草稿待灿手动清理。
