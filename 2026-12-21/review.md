@@ -71,3 +71,16 @@
 - **未做**（属于 09:00 任务 B）：未生成 `publish.js`、未打开浏览器、未发布、未做发布后核验、未报告文章 ID。
 - 待执行：`cd "E:/Obsidian Vault" && python .workbuddy/sync_toutiao_github.py push 2026-12-21`，必须打印 `PUSH_OK` 才算成功。
 - 推送后 09:00 任务 B 会先 `pull` 仓库最新版再发布；灿可在 07:00~09:00 之间到 `github.com/zhangcanyi/daylytop` 改标题／正文／换图，改了就按改后的发。
+
+## 五、发布与核验（09:00 任务 B 回填）
+
+| 项 | 结果 |
+|---|---|
+| pull 状态 | `PULL_OK 2026-12-21`——从 GitHub daylytop@main 拉到最新版（标题《同事说"有空我请你"，我推了3回，后来连顶班都不找我了》，正文 1267 汉字，图片 5/5），灿未改稿 |
+| 幂等检查 | 管理页最新止于 12-20、无当日文章（关键字「有空我请你」）→ `EXIST: NO`，PROCEED_PUBLISH |
+| 发布闸 | paste event dispatched、text len=1567、content check missing=0、img×5→uniq=5、residue 0、marker none、ai decl 引用AI、shoufa CHECKED、URL 跳 graphic/articles，无 ABORT |
+| 发布状态 | **已发布 · 首发**（管理页 `12-21 09:24 已发布 首发`） |
+| **文章 ID** | **`7721561893508252214`** |
+| 线上终检 | gen_verify.py（22 段＋4 小节，KEY 从 article.md 自动提取）→ verify-final.js 读回 `VERDICT: PASS`（len=1578、imgs=10→uniq=5、标题 YES、22 段齐、4 小节 OK、marker/bracket/residue none、memo=false、开头钩子与结尾站队题＋关注钩子齐） |
+| 登录态 | 有效，无需扫码 |
+| 遗留 | 草稿箱留草稿待手动清理（自动删除不可靠） |
