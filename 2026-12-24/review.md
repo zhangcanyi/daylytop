@@ -58,3 +58,13 @@
 ## 五、任务 A 边界
 
 本任务为 07:00 任务 A：生成 → 配图 → 自审 → push GitHub → 报告。**未发布、未生成 publish.js、未打开浏览器、未做发布后核验、未报告文章 ID**（全部留给 09:00 任务 B）。
+
+## 六、发布与核验（任务 B · 2026-12-24）
+
+- **pull**：`PULL_OK 2026-12-24`，从 GitHub `zhangcanyi/daylytop@main` 拉到最新版（标题《"下回我请"说了3年一次没兑现，我投别再许，直接定日子》，正文 1299 汉字，图片 5/5）；灿未改稿。
+- **幂等**：管理页无当日文章（`EXIST: NO`，最新止于 12-23）→ 正常发布。
+- **发布**：一次 Bash 调用内 open → state-load → run-code → close，全闸一次过：`paste event: dispatched`、`text done, len=1623`、`content check: missing=0`、`img ok` ×5、`uniq images: 5`、`residue scrubbed: 0`、`marker sweep: none`、`ai decl: checked: 引用AI`、`shoufa: CHECKED`、URL 跳 `graphic/articles`，无 ABORT / PASTE FAIL。
+- **文章 ID**：`7722836878759674368`；管理页显示 `12-24 19:52 审核中 首发`（卡片级 DOM 抓取，published=true、shoufa=true）。
+- **线上终检**：`gen_verify.py`（从 article.md 自动提取 21 段＋4 小节 KEY）→ `verify-final.js` 编辑态直连读回 `VERDICT: PASS`（len=1641、imgs=10→uniq=5、标题 YES、21 段齐、4 小节 OK、marker/bracket/residue none、memo=false、开头钩子与结尾站队题＋关注钩子齐全）。
+- **登录态**：有效，无需扫码。遗留：草稿箱留草稿待灿手动清理。
+- **发布提示**：建议灿自己抢首评，把文中争议点用口语再抛一次引导跟评。
