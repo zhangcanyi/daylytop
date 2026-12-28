@@ -68,3 +68,13 @@
 | 05 四节 | 人散后摞凳子、我妈蹭空白挂历背面、桌上留一袋橘子与空碗 | 一次通过 |
 
 全部无可读文字／字母／数字／logo；屏幕、挂历、纸杯、包装盒、红菱形挂饰均空白。
+
+## 五、发布与核验（任务 B · 09:00 拉取并发布）
+
+- **GitHub pull**：`PULL_OK 2026-12-28`（标题《年前随口一句"来我家坐坐"，腊月二十八来了7个，我只备了3个菜》，正文 1271 汉字，图片 5/5，来源「GitHub 仓库最新版已覆盖本地」）。
+- **幂等检查**：管理页关键词「我只备了3个菜」→ `EXIST: NO`（最新止于 12-24），非同日重复触发。
+- **发布**：`publish.js` 自查 `###`=0、自审备忘=0、图片占位=5；单次 Bash 内 open → state-load → run-code → close，全闸一次过（`paste event: dispatched`、`text done, len=1548`、`content check: missing=0`、`img×5`、`uniq images: 5`、`residue scrubbed: 0`、`marker sweep: none`、`ai decl: checked: 引用AI`、`shoufa: CHECKED`、URL 跳 `graphic/articles`），无 ABORT / PASTE FAIL / FATAL。
+- **文章 ID**：`7724171812661101106`；管理页卡片 `12-28 10:12 已发布 首发`（卡片级 DOM 抓取）。
+- **线上终检**：`gen_verify.py`（从 article.md 自动提取 24 段＋4 小节 KEY）→ `verify-final.js` 读回 `VERDICT: PASS`（len=1580、imgs=10→uniq=5、标题 YES、24 段齐、4 小节 OK、marker/bracket/residue none、memo=false、开头钩子与结尾站队题＋关注钩子齐）。
+- **登录态**：有效，无需重新扫码。遗留：草稿箱留草稿待灿手动清理。
+- **互动建议**：发布后建议自己抢首评，把争议点用一句口语再抛一次，带动跟评。
