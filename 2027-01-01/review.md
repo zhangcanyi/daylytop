@@ -56,3 +56,17 @@
 ## 四、结论
 
 自审通过（96/100），可交付并推送 GitHub。本任务为两段式**任务 A**：仅生成 + 配图 + 自审 + push，**不发布、不生成 publish.js、不打开浏览器、不做发布后核验、不报文章 ID**；发布由 09:00 任务 B 负责。
+
+## 五、发布与核验（2027-01-01 · 任务 B）
+
+| 项 | 结果 |
+|---|---|
+| GitHub pull | `PULL_OK 2027-01-01`（标题《家里翻出老相册的，先数最边上那格，别急着把旧照片重洗一遍》，正文 1274 汉字，图片 5/5；仓库最新版覆盖本地，灿未改稿） |
+| 幂等判定 | 管理页最新止于 12-31、无当日文章 → `EXIST: NO`，PROCEED_PUBLISH |
+| 发布闸 | paste event dispatched、len=1557、content check missing=0、img×5→uniq=5、residue 0、marker none、ai decl 引用AI、shoufa CHECKED、URL 跳 `graphic/articles`，无 ABORT |
+| 文章 ID | `7725784122093814282` |
+| 管理页状态 | `01-01 18:28 已发布 首发`（卡片级 DOM 抓 ID，关键词「先数最边上那格」） |
+| 线上终检 | `VERDICT: PASS`（编辑态 `from=edit` 直连 len=1564、imgs=10→uniq=5、标题 YES、25 段齐、4 小节 OK、marker/bracket/residue none、memo=false、开头钩子与结尾站队题＋关注钩子齐） |
+| 登录态 | 有效，无需扫码 |
+
+遗留：草稿箱留草稿待灿手动清理；建议自己抢首评引导跟评。
